@@ -7,10 +7,15 @@ requires-python = ">=3.12"
 dependencies = ["pysidtracker[survey]>=0.48.1"]
 
 [project.optional-dependencies]
-dev = ["black", "pylint", "pytest", "pytest-cov", "pytest-xdist"]
+dev = ["black", "pylint", "pysayme>=0.15", "pytest", "pytest-cov", "pytest-xdist"]
 
 [tool.setuptools]
 py-modules = ["catalog"]
 
 [tool.pytest.ini_options]
 addopts = "--cov=catalog --cov-fail-under=85"
+
+[tool.pysayme]
+roots = ["."]
+strict-roots = true
+strict-reasons = true

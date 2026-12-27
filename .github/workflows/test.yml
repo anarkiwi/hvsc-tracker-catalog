@@ -22,7 +22,7 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
       - run: pip install -e .[dev]
-      - run: pytest -n auto tests
+      - run: pytest -n auto -p no:pysayme tests
 
   lint:
     runs-on: ubuntu-latest
@@ -34,3 +34,9 @@ jobs:
       - run: pip install -e .[dev]
       - run: black --check catalog.py tests
       - run: pylint catalog.py tests
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/pysayme
+          key: pysayme-${{ runner.os }}-${{ hashFiles('pyproject.toml') }}
+          restore-keys: pysayme-${{ runner.os }}-
+      - run: pysayme check --behaviour
